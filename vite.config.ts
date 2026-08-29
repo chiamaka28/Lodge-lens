@@ -6,19 +6,18 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [
-    react(), // 1. CRITICAL: React transformation must happen first!
+    react(),
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: false,
       routesDirectory: './src/routes',
-    }), // 2. TanStack handles routing and code-splitting next
+    }),
     tailwindcss(),
   ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
-    // Forces Vite to resolve exactly one shared module copy for hooks
     dedupe: ['react', 'react-dom'],
   },
   build: {
