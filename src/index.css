@@ -1,4 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
 @import 'tailwindcss';
 
 :root {
+  --font-family-base: 'Averia Serif Libre', serif;
+  --font-family: 'Fraunces', serif;
+  --color-primary: #064e3b;
+  --color-secondary: #e8614a;
+  --color-yellow: #ffe173;
+  --color-gray: #e8e2d9;
+  --color-gray-300: #6b6560;
+  --color-white: #ffffff;
+  --color-off-white: #faf6ef;
+  --color-black: #1c1c1c;
+}
+
+@theme {
+  --font-body: var(--font-family-base);
+  --font-logo: var(--font-family);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-white: var(--color-white);
+  --color-yellow: var(--color-yellow);
+  --color-gray: var(--color-gray);
+  --color-gray-300: var(--color-gray-300);
+  --color-off-white: var(--color-off-white);
+  --color-black: var(--color-black);
+}
+
+body {
+  font-family: var(--font-family);
+}
+
+html {
+  scroll-behavior: smooth;
 }
