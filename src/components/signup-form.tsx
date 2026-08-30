@@ -1,16 +1,16 @@
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from '@/components/ui/field';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { useState } from 'react';
 import { Input } from '@/components/ui/input';
-import { Building2, GraduationCap } from 'lucide-react';
+import { Building2, GraduationCap, Eye, EyeOff } from 'lucide-react';
+
+type AccountType = 'student' | 'owner';
 
 export function SignupForm({ className, ...props }: React.ComponentProps<'form'>) {
+  const [role, setRole] = useState<AccountType>('student');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   return (
     <form className={cn('flex flex-col gap-6', className)} {...props}>
       <FieldGroup>
@@ -24,9 +24,13 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
           <Field className="basis-1/2">
             <Button
               variant="outline"
-              className="w-30 h-30 flex flex-col rounded-xl text-sm font-semibold transition-opacity hover:opacity-90 mt-1"
+              type="button"
+              onClick={() => setRole('student')}
+              className={`w-30 h-30 flex flex-col rounded-xl  ${role === 'student' ? 'border-primary' : 'border-[#D4C9B2]'} text-sm font-semibold transition-opacity hover:opacity-90 mt-1  [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8`}
             >
-              <GraduationCap color="#ffffff" />
+              <div className="">
+                <GraduationCap className="text-primary" />
+              </div>
               <h5>Student</h5>
               <p className="text-[10px]">Find housing near campus</p>
             </Button>
@@ -34,36 +38,86 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
           <Field className="basis-1/2">
             <Button
               variant="outline"
-              className="w-30 h-30 flex flex-col rounded-xl py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1"
+              type="button"
+              onClick={() => setRole('owner')}
+              className={`w-30 h-30 gap-2 flex flex-col rounded-xl ${role === 'owner' ? 'border-primary' : 'border-[#D4C9B2]'} py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8`}
             >
-              <Building2 color="#ffffff" />
-              <h5>Lodge Owner</h5>
-              <p className="text-xs">List your properties</p>
+              <Building2 className="text-primary" />
+              <div className="flex flex-col gap-2">
+                <h5>Lodge Owner</h5>
+                <p className="text-[10px]">List your properties</p>
+              </div>
             </Button>
           </Field>
         </div>
         <Field>
-          <FieldLabel htmlFor="name">Full Name</FieldLabel>
-          <Input id="name" type="text" placeholder="John Doe" required />
+          <FieldLabel htmlFor="first-name">First Name</FieldLabel>
+          <Input
+            id="name"
+            type="text"
+            placeholder="John"
+            className="bg-white border-[#D4C9B2] h-9"
+          />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
+          <Input
+            id="name"
+            type="text"
+            placeholder="Doe"
+            className="bg-white border-[#D4C9B2] h-9"
+          />
         </Field>
         <Field>
           <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" type="email" placeholder="m@example.com" required />
+          <Input
+            id="email"
+            type="email"
+            placeholder="m@example.com"
+            className="bg-white border-[#D4C9B2] h-9"
+          />
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input id="password" type="password" required />
-          <FieldDescription>Must be at least 8 characters long.</FieldDescription>
+          <div className="relative">
+            <Input id="password" type="password" className="bg-white border-[#D4C9B2] h-9" />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute top-1/2 right-3 -translate-y-1/2  transition-colors hover:text-foreground "
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </Button>
+          </div>
         </Field>
         <Field>
           <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
-          <Input id="confirm-password" type="password" required />
-          <FieldDescription>Please confirm your password.</FieldDescription>
+          <div className="relative">
+            <Input
+              id="confirm-password"
+              type="password"
+              className="bg-white border-[#D4C9B2] h-9"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 transition-colors hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-100"
+            >
+              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </Button>
+          </div>
         </Field>
         <Field>
-          <Button type="submit">Create Account</Button>
+          <Button className="text-white py-5" type="submit">
+            Create Account
+          </Button>
         </Field>
-        <FieldSeparator>Or continue with</FieldSeparator>
         <Field>
           {/* <Button variant="outline" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -75,7 +129,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             Sign up with GitHub
           </Button> */}
           <FieldDescription className="px-6 text-center">
-            Already have an account? <a href="#">Sign in</a>
+            Already have an account? <a href="/login">Sign in</a>
           </FieldDescription>
         </Field>
       </FieldGroup>
