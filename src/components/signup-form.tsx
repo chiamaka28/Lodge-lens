@@ -4,6 +4,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Building2, GraduationCap, Eye, EyeOff } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 
 type AccountType = 'student' | 'owner';
 
@@ -129,7 +130,10 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             Sign up with GitHub
           </Button> */}
           <FieldDescription className="px-6 text-center">
-            Already have an account? <a href="/login">Sign in</a>
+            Already have an account?{' '}
+            <Link to="/login" className="text-primary underline hover:text-primary/80">
+              Sign in
+            </Link>
           </FieldDescription>
         </Field>
       </FieldGroup>

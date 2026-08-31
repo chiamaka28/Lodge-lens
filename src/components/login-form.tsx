@@ -4,6 +4,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 import { Building2, GraduationCap, Eye, EyeOff } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 
 type AccountType = 'student' | 'owner';
 
@@ -66,7 +67,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'form'>)
             </a>
           </div>
           <div className="relative">
-            <Input id="password" type="password" className="bg-white border-[#D4C9B2] h-9" />
+            <Input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              className="bg-white border-[#D4C9B2] h-9"
+            />
             <Button
               type="button"
               variant="ghost"
@@ -87,9 +92,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'form'>)
         <Field>
           <FieldDescription className="text-center">
             Don&apos;t have an account?{' '}
-            <a href="/signup" className="underline underline-offset-4">
+            <Link to="/signup" className="text-primary underline hover:text-primary/80">
               Sign up
-            </a>
+            </Link>
           </FieldDescription>
         </Field>
       </FieldGroup>
