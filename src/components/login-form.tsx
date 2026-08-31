@@ -25,7 +25,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'form'>)
               variant="outline"
               type="button"
               onClick={() => setRole('student')}
-              className={`w-30 h-30 flex flex-col rounded-xl  ${role === 'student' ? 'border-primary' : 'border-[#D4C9B2]'} text-sm font-semibold transition-opacity hover:opacity-90 mt-1  [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8`}
+              className={`w-30 h-30 flex flex-col rounded-xl  ${role === 'student' ? 'border-primary' : 'border-[#D4C9B2]'} text-sm font-semibold transition-opacity hover:opacity-90 mt-1  [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
             >
               <div className="">
                 <GraduationCap className="text-primary" />
@@ -39,7 +39,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'form'>)
               variant="outline"
               type="button"
               onClick={() => setRole('owner')}
-              className={`w-30 h-30 gap-2 flex flex-col rounded-xl ${role === 'owner' ? 'border-primary' : 'border-[#D4C9B2]'} py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8`}
+              className={`w-30 h-30 gap-2 flex flex-col rounded-xl ${role === 'owner' ? 'border-primary' : 'border-[#D4C9B2]'} py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
             >
               <Building2 className="text-primary" />
               <div className="flex flex-col gap-2">

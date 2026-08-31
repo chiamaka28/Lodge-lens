@@ -1,63 +1,167 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+
 import { Button } from '../ui/button';
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => setIsOpen(false);
+
   return (
-    <header className="w-full border-b-2 border-gray-200 bg-white">
-      <nav className="flex items-center justify-between py-4 max-w-[1280px] mx-auto px-5">
-        <h1 className="font-logo text-3xl font-bold text-primary">
-          <a href="#">LodgeLens</a>
+    <header className="relative z-50 w-full border-b-2 border-gray-200 bg-white">
+      {/* Navbar */}
+      <nav className="relative z-50 mx-auto flex max-w-[1280px] items-center justify-between px-5 py-2 md:py-3">
+        {/* Logo */}
+        <h1 className="font-logo text-xl font-bold text-primary md:text-2xl">
+          <a href="/" onClick={closeMenu}>
+            LodgeLens
+          </a>
         </h1>
-        <ul className="flex items-center gap-3 text-primary">
-          {/* <span className="relative inline-block">
-                <span className="relative z-10">out there.</span>
-                <svg
-                  width="120"
-                  className="absolute left-0 -bottom-1 w-full h-3"
-                  height="20"
-                  viewBox="0 0 120 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M2,10 Q17,-2 32,10 T62,10 T92,10 T118,10"
-                    fill="none"
-                    stroke="#f5c518"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                  />
-                </svg>
-                <svg
-                  className="absolute left-0 -bottom-1 w-full h-3"
-                  viewBox="0 0 200 20"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M0,10 Q5,2 10,10 T20,10 T30,10 T40,10 T50,10 T60,10 T70,10 T80,10 T90,10 T100,10 T110,10 T120,10 T130,10 T140,10 T150,10 T160,10 T170,10 T180,10 T190,10 T200,10"
-                    fill="none"
-                    stroke="#facc15"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </span> */}
+
+        <ul className="hidden items-center gap-8 text-primary md:flex">
           <li>
-            <a href="#how-it-works">How it works</a>
+            <a
+              href="#how-it-works"
+              className="transition-colors duration-200 hover:text-primary/70"
+            >
+              How it works
+            </a>
           </li>
+
           <li>
-            <a href="#areas">Areas We Cover</a>
+            <a href="#areas" className="transition-colors duration-200 hover:text-primary/70">
+              Areas We Cover
+            </a>
           </li>
+
           <li>
-            <a href="#explore">Explore</a>
+            <a href="#explore" className="transition-colors duration-200 hover:text-primary/70">
+              Explore
+            </a>
           </li>
         </ul>
-        <div className="flex items-center gap-4">
-          <Button className="border-primary text-primary" variant="outline">
-            Login
+
+        {/* Desktop Buttons */}
+        <div className="hidden items-center gap-3 md:flex">
+          <Button
+            variant="outline"
+            className="border-primary text-primary transition-all duration-200 hover:bg-primary hover:text-white"
+            asChild
+          >
+            <Link to="/login">Login</Link>
           </Button>
-          <Button className="text-white" variant="default">
-            Get Started
+
+          <Button className="bg-primary text-white transition-all duration-200 hover:bg-primary/90">
+            <Link to="/signup">Get Started</Link>
           </Button>
         </div>
+
+        {/* Mobile Menu Button */}
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          className="relative z-[60] text-primary hover:bg-primary/10 md:hidden"
+        >
+          <Menu
+            className={`absolute transition-all duration-300 ${
+              isOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
+            }`}
+          />
+
+          <X
+            className={`transition-all duration-300 ${
+              isOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
+            }`}
+          />
+        </Button>
       </nav>
+
+      {/* Dark Overlay */}
+      <div
+        onClick={closeMenu}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 md:hidden ${
+          isOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      />
+
+      {/* Mobile Menu */}
+      <div
+        className={`absolute left-0 top-full z-50 w-full border-t border-gray-200 bg-white shadow-xl transition-all duration-300 ease-out md:hidden ${
+          isOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
+        }`}
+      >
+        <div className="px-5 py-5">
+          <ul className="flex flex-col gap-1">
+            <li>
+              <a
+                href="#how-it-works"
+                onClick={closeMenu}
+                className="block rounded-lg px-3 py-3 font-medium text-primary transition-colors duration-200 hover:bg-primary/10"
+              >
+                How it works
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#areas"
+                onClick={closeMenu}
+                className="block rounded-lg px-3 py-3 font-medium text-primary transition-colors duration-200 hover:bg-primary/10"
+              >
+                Areas We Cover
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#explore"
+                onClick={closeMenu}
+                className="block rounded-lg px-3 py-3 font-medium text-primary transition-colors duration-200 hover:bg-primary/10"
+              >
+                Explore
+              </a>
+            </li>
+          </ul>
+
+          {/* Mobile Actions */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4">
+            <Button
+              variant="outline"
+              onClick={closeMenu}
+              className="w-full border-primary text-primary transition-all duration-200 hover:bg-primary hover:text-white"
+            >
+              Login
+            </Button>
+
+            <Button
+              onClick={closeMenu}
+              className="w-full bg-primary text-white transition-all duration-200 hover:bg-primary/90"
+            >
+              Get Started
+            </Button>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

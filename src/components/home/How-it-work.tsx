@@ -1,4 +1,4 @@
-import { ChevronRight, Heart, MapPin, Star } from 'lucide-react';
+import { ChevronRight, Heart, MapPin, MoveDown, Star } from 'lucide-react';
 import { Card } from '../ui/card';
 import Container from '../ui/container';
 import { Separator } from '../ui/separator';
@@ -7,13 +7,13 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-white py-16">
       <Container>
-        <h6 className="text-secondary text-sm font-bold">The Smart Part</h6>
-        <h3 className="text-4xl font-bold">Search the way you actually think.</h3>
+        <h6 className="text-secondary text-xs md:text-sm font-bold">The Smart Part</h6>
+        <h3 className="text-2xl md:text-4xl font-bold">Search the way you actually think.</h3>
         <p className="text-gray-300 text-sm">
           You don't need to use the right words. LodgeLens reads what you mean, not just what you
           type.
         </p>
-        <div className="flex items-stretch justify-center gap-6 py-9">
+        <div className="flex flex-col md:flex-row items-stretch justify-center gap-6 py-9">
           <div className="flex-1/2">
             <h6 className="text-gray-300">A student types…</h6>
             <p className="bg-off-white italic border-l-2 border-secondary p-4 rounded-lg rounded-bl-none">
@@ -28,7 +28,7 @@ export default function HowItWorks() {
               "Cheap place I can trek to class from."
             </p>
           </div>
-          <div className="flex flex-col items-center gap-3">
+          <div className="md:flex flex-col items-center gap-3 hidden">
             <Separator orientation="vertical" className="flex-1 w-px min-h-40 bg-gray " />
             <span className="bg-[#E8614A11] border-[#E8614A33] border  text-xs text-secondary p-1 w-16 flex flex-col text-center items-center justify-center rounded-lg">
               <ChevronRight className="h-4 " />
@@ -36,9 +36,17 @@ export default function HowItWorks() {
             </span>
             <Separator orientation="vertical" className="flex-1 w-px min-h-40 bg-gray  " />
           </div>
-          <div className="flex-1/2">
+          <div className="flex flex-col md:hidden  items-center gap-3">
+            <Separator className=" w-px min-h-10 bg-gray " />
+            <span className="bg-[#E8614A11] border-[#E8614A33] border  text-xs text-secondary p-2 flex  text-center items-center justify-center rounded-lg">
+              <MoveDown className="h-4" />
+              Both give the same result
+            </span>
+            <Separator className=" w-px min-h-10 bg-gray  " />
+          </div>
+          <div className="flex-1/2 ">
             <h6 className="text-gray-300 text-sm">LodgeLens returns…</h6>
-            <Card className="relative rounded-2xl border-primary overflow-hidden p-0 gap-0 bg-white shadow-[0_4px_24px_rgba(30,107,62,0.10)] max-w-105 my-2">
+            <Card className="relative rounded-2xl border-primary overflow-hidden p-0 gap-0 bg-white shadow-[0_4px_24px_rgba(30,107,62,0.10)] w-full md:max-w-105 my-2">
               <div className="px-4 pt-4 ">
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"

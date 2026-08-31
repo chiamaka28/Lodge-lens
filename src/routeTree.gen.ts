@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as authLoginRouteImport } from './routes/(auth)/login';
 import { Route as authSignupRouteImport } from './routes/(auth)/signup';
+import { Route as AuthenticatedLodgesIndexRouteImport } from './routes/_authenticated/lodges/index';
+import { Route as AuthenticatedLodgesLodgeIdRouteImport } from './routes/_authenticated/lodges/$lodgeId';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,59 @@ const authSignupRoute = authSignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any);
+const AuthenticatedLodgesIndexRoute = AuthenticatedLodgesIndexRouteImport.update({
+  id: '/_authenticated/lodges/',
+  path: '/lodges/',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AuthenticatedLodgesLodgeIdRoute = AuthenticatedLodgesLodgeIdRouteImport.update({
+  id: '/_authenticated/lodges/$lodgeId',
+  path: '/lodges/$lodgeId',
+  getParentRoute: () => rootRouteImport,
+} as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/login': typeof authLoginRoute;
   '/signup': typeof authSignupRoute;
+  '/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
+  '/lodges/': typeof AuthenticatedLodgesIndexRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/login': typeof authLoginRoute;
   '/signup': typeof authSignupRoute;
+  '/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
+  '/lodges': typeof AuthenticatedLodgesIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/(auth)/login': typeof authLoginRoute;
   '/(auth)/signup': typeof authSignupRoute;
+  '/_authenticated/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
+  '/_authenticated/lodges/': typeof AuthenticatedLodgesIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/login' | '/signup';
+  fullPaths: '/' | '/login' | '/signup' | '/lodges/$lodgeId' | '/lodges/';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/login' | '/signup';
-  id: '__root__' | '/' | '/(auth)/login' | '/(auth)/signup';
+  to: '/' | '/login' | '/signup' | '/lodges/$lodgeId' | '/lodges';
+  id:
+    | '__root__'
+    | '/'
+    | '/(auth)/login'
+    | '/(auth)/signup'
+    | '/_authenticated/lodges/$lodgeId'
+    | '/_authenticated/lodges/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   authLoginRoute: typeof authLoginRoute;
   authSignupRoute: typeof authSignupRoute;
+  AuthenticatedLodgesLodgeIdRoute: typeof AuthenticatedLodgesLodgeIdRoute;
+  AuthenticatedLodgesIndexRoute: typeof AuthenticatedLodgesIndexRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +108,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignupRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/_authenticated/lodges/': {
+      id: '/_authenticated/lodges/';
+      path: '/lodges';
+      fullPath: '/lodges/';
+      preLoaderRoute: typeof AuthenticatedLodgesIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_authenticated/lodges/$lodgeId': {
+      id: '/_authenticated/lodges/$lodgeId';
+      path: '/lodges/$lodgeId';
+      fullPath: '/lodges/$lodgeId';
+      preLoaderRoute: typeof AuthenticatedLodgesLodgeIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
@@ -89,6 +129,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   authLoginRoute: authLoginRoute,
   authSignupRoute: authSignupRoute,
+  AuthenticatedLodgesLodgeIdRoute: AuthenticatedLodgesLodgeIdRoute,
+  AuthenticatedLodgesIndexRoute: AuthenticatedLodgesIndexRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

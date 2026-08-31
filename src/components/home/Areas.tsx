@@ -5,15 +5,15 @@ export default function AreasWeCover() {
   return (
     <section id="areas" className="bg-off-white py-16">
       <Container>
-        <h6 className="text-secondary text-sm font-bold">Areas We Cover</h6>
+        <h6 className="text-secondary text-xs md:text-sm font-bold">Areas We Cover</h6>
         <div>
-          <h3 className="text-4xl font-bold">Where UNN students actually live.</h3>
+          <h3 className="text-2xl md:text-4xl font-bold">Where UNN students actually live.</h3>
           <p className="text-gray-300 text-sm">
             Four neighbourhoods, each with its own vibe and price range.
           </p>
         </div>
 
-        <div className="py-9 grid grid-cols-2 gap-6">
+        <div className="py-9 grid grid-cols-1 md:grid-cols-2 gap-6">
           {data.map((item, id) => (
             <Card
               key={id}

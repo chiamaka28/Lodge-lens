@@ -44,18 +44,15 @@ export default function Hero() {
   const animatedPlaceholder = useTypewriterPlaceholder(placeholders);
 
   return (
-    <div className="bg-off-white">
+    <div className="bg-off-white overflow-x-hidden">
       <Container>
-        <div className="grid grid-cols-2 gap-10 items-center py-16 ">
+        <div className="grid md:grid-cols-2 gap-10 items-center py-16">
           {/* left side */}
-          <div className="pt-6">
-            <h1 className="text-primary text-6xl font-bold leading-tight">
+          <div className="md:pt-6 min-w-0">
+            <h1 className="text-primary text-3xl md:text-6xl font-bold leading-tight text-center md:text-left">
               Describe your ideal lodge, <span className="text-black">we'll find it.</span>
-              {/* Find your next lodge, without the wahala. */}
             </h1>
-            <p className="mt-4 text-gray-600">
-              {/* Find lodges around UNN that match what you're looking for no agent wahala, no endless
-              searching. */}
+            <p className="mt-4 text-gray-600 text-center md:text-left text-sm md:text-base">
               No filters. No agents. Just tell LodgeLens what you want in plain English we read it,
               understand your priorities, and return the best-matching lodges around UNN.
             </p>
@@ -69,10 +66,11 @@ export default function Hero() {
               </Button>
             </div>
           </div>
+
           {/* right side */}
-          <div className="relative w-105 h-120 justify-self-center">
+          <div className="relative hidden md:block w-full max-w-105 aspect-[5/6] justify-self-center min-w-0">
             <Card
-              className="absolute top-0 left-0 w-full rounded-2xl shadow-md border border-gray-100 bg-white opacity-100"
+              className="absolute top-0 left-0 w-full rounded-2xl shadow-md border border-gray-100 bg-white opacity-0 animate-[fadeInRotate_0.6s_ease-out_0.1s_forwards]"
               style={{
                 height: '73%',
                 transform: 'rotate(8deg)',
@@ -81,7 +79,7 @@ export default function Hero() {
               }}
             />
             <Card
-              className="absolute top-0 left-0 w-full rounded-2xl shadow-md border border-gray-100 bg-white opacity-100"
+              className="absolute top-0 left-0 w-full rounded-2xl shadow-md border border-gray-100 bg-white opacity-0 animate-[fadeInRotate_0.6s_ease-out_0.25s_forwards]"
               style={{
                 height: '80%',
                 transform: 'rotate(4deg)',
@@ -89,15 +87,14 @@ export default function Hero() {
                 zIndex: 1,
               }}
             />
-            <Card className="relative rounded-2xl shadow-xl overflow-hidden p-0 gap-0 bg-white border-r-4 border-b-4 border-primary z-10 h-full">
-              <div className="relative">
+            <Card className="relative rounded-2xl shadow-xl overflow-hidden p-0 gap-0 bg-white border-r-4 border-b-4 border-primary z-10 h-full opacity-0 animate-[fadeInUp_0.6s_ease-out_0.4s_forwards,float_4s_ease-in-out_1.2s_infinite]">
+              <div className="relative overflow-hidden">
                 <img
                   src="/lodge.jpg"
                   alt="Hilltop Haven"
-                  className="w-full h-72
-                 object-cover"
+                  className="w-full h-56 md:h-72 object-cover transition-transform duration-500 ease-out hover:scale-105"
                 />
-                <button className="absolute top-3 right-3 bg-white rounded-full p-2 shadow hover:bg-gray-50">
+                <button className="absolute top-3 right-3 bg-white rounded-full p-2 shadow hover:bg-gray-50 transition-transform hover:scale-110">
                   <Heart className="w-4 h-4" />
                 </button>
                 <span className="absolute bottom-3 left-3 bg-secondary text-white text-sm font-semibold px-3 py-1.5 rounded-full">
