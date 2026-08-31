@@ -343,7 +343,7 @@ const lodge = {
   ],
   nearbyFaculties: [
     'Faculty of Engineering',
-    'Faculty of Science',
+    'Faculty of Physical Science',
     'Faculty of Arts',
     'Faculty of Law',
   ],

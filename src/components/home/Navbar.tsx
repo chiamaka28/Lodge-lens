@@ -146,18 +146,20 @@ export default function Navbar() {
           {/* Mobile Actions */}
           <div className="mt-4 flex flex-col gap-3 border-t border-gray-100 pt-4">
             <Button
+              asChild
               variant="outline"
               onClick={closeMenu}
               className="w-full border-primary text-primary transition-all duration-200 hover:bg-primary hover:text-white"
             >
-              Login
+              <Link to="/login">Login</Link>
             </Button>
 
             <Button
+              asChild
               onClick={closeMenu}
               className="w-full bg-primary text-white transition-all duration-200 hover:bg-primary/90"
             >
-              Get Started
+              <Link to="/signup">Get Started</Link>
             </Button>
           </div>
         </div>
