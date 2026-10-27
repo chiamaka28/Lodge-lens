@@ -8,9 +8,24 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
-export function LodgeCarousel() {
+type LodgeCarouselProps = {
+  images: string[];
+  alt?: string;
+  badges?: Badge[];
+};
+
+const FALLBACK_IMAGE = '/lodge-2.jpg';
+
+export function LodgeCarousel({ images, alt = 'Lodge', badges }: LodgeCarouselProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+
+  const slides: Slides[] = (images.length > 0 ? images : [FALLBACK_IMAGE]).map((image, index) => ({
+    id: index + 1,
+    title: `${alt} photo ${index + 1}`,
+    badges,
+    image,
+  }));
 
   useEffect(() => {
     if (!api) return;
@@ -104,33 +119,3 @@ type Slides = {
   badges?: Badge[];
   image: string;
 };
-
-const slides: Slides[] = [
-  {
-    id: 1,
-    title: 'Front view',
-    badges: [
-      { label: 'Great Value', color: 'bg-amber-400' },
-      { label: 'Self-contain', color: 'bg-orange-500' },
-    ],
-    image: '/lodge-2.jpg',
-  },
-  {
-    id: 2,
-    title: 'Compound',
-    badges: [
-      { label: 'Great Value', color: 'bg-amber-400' },
-      { label: 'Self-contain', color: 'bg-orange-500' },
-    ],
-    image: '/lodge-2.jpg',
-  },
-  {
-    id: 3,
-    title: 'Side view',
-    badges: [
-      { label: 'Great Value', color: 'bg-amber-400' },
-      { label: 'Self-contain', color: 'bg-orange-500' },
-    ],
-    image: '/lodge-2.jpg',
-  },
-];

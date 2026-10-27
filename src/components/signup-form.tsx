@@ -1,19 +1,92 @@
 import { cn } from '@/lib/utils';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
+import { useNavigate } from '@tanstack/react-router';
+import { useSignup } from '@/hooks/use-auth';
 import { Building2, GraduationCap, Eye, EyeOff } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 
-type AccountType = 'student' | 'owner';
+type AccountType = 'STUDENT' | 'LODGE_OWNER';
+
+const FormSchema = z
+  .object({
+    first_name: z.string().min(1, 'First name is required'),
+    last_name: z.string().min(1, 'Last name is required'),
+    email: z.email('Invalid email address'),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
+    confirm_password: z.string(),
+  })
+  .refine((data) => data.password === data.confirm_password, {
+    message: "Passwords don't match",
+    path: ['confirm_password'],
+  });
 
 export function SignupForm({ className, ...props }: React.ComponentProps<'form'>) {
-  const [role, setRole] = useState<AccountType>('student');
+  const navigate = useNavigate();
+  const [role, setRole] = useState<AccountType>('LODGE_OWNER');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { mutate: signup, isPending, isError, error, isSuccess } = useSignup();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      first_name: '',
+      last_name: '',
+      email: '',
+      password: '',
+      confirm_password: '',
+    },
+  });
+
+  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+    const { confirm_password, first_name, last_name, ...rest } = data;
+
+    const payload = {
+      ...rest,
+      firstname: first_name,
+      lastname: last_name,
+      role,
+    };
+
+    // Log the data before sending it
+    console.log('Signup form data:', data);
+    console.log('Signup payload sent to backend:', payload);
+
+    signup(payload, {
+      onSuccess: (response) => {
+        console.log('Signup successful:', response);
+
+        reset();
+        setRole('STUDENT');
+
+        navigate({
+          to: '/login',
+        });
+      },
+      onError: (error: any) => {
+        console.error('Signup failed:', error);
+        console.error('Backend error response:', error.response?.data);
+        console.error('HTTP status:', error.response?.status);
+      },
+    });
+  };
+
   return (
-    <form className={cn('flex flex-col gap-6', className)} {...props}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className={cn('flex flex-col gap-6', className)}
+      {...props}
+    >
       <FieldGroup>
         <div className="flex flex-col items-start gap-1 text-left">
           <h1 className="text-3xl text-black font-bold">Create your account</h1>
@@ -26,8 +99,8 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             <Button
               variant="outline"
               type="button"
-              onClick={() => setRole('student')}
-              className={`w-30 h-30 flex flex-col rounded-xl  ${role === 'student' ? 'border-primary' : 'border-[#D4C9B2]'} text-sm font-semibold transition-opacity hover:opacity-90 mt-1  [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
+              onClick={() => setRole('STUDENT')}
+              className={`w-30 h-30 flex flex-col rounded-xl  ${role === 'STUDENT' ? 'border-primary' : 'border-[#D4C9B2]'} text-sm font-semibold transition-opacity hover:opacity-90 mt-1  [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
             >
               <div className="">
                 <GraduationCap className="text-primary" />
@@ -40,8 +113,8 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             <Button
               variant="outline"
               type="button"
-              onClick={() => setRole('owner')}
-              className={`w-30 h-30 gap-2 flex flex-col rounded-xl ${role === 'owner' ? 'border-primary' : 'border-[#D4C9B2]'} py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
+              onClick={() => setRole('LODGE_OWNER')}
+              className={`w-30 h-30 gap-2 flex flex-col rounded-xl ${role === 'LODGE_OWNER' ? 'border-primary' : 'border-[#D4C9B2]'} py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 mt-1 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-8 active:not-aria-[haspopup]:translate-y-0`}
             >
               <Building2 className="text-primary" />
               <div className="flex flex-col gap-2">
@@ -54,20 +127,24 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
         <Field>
           <FieldLabel htmlFor="first-name">First Name</FieldLabel>
           <Input
-            id="name"
+            id="firstName"
             type="text"
             placeholder="John"
+            {...register('first_name')}
             className="bg-white border-[#D4C9B2] h-9"
           />
+          {errors.first_name && <FieldError>{errors.first_name.message}</FieldError>}
         </Field>
         <Field>
           <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
           <Input
-            id="name"
+            id="lastName"
             type="text"
             placeholder="Doe"
+            {...register('last_name')}
             className="bg-white border-[#D4C9B2] h-9"
           />
+          {errors.last_name && <FieldError>{errors.last_name.message}</FieldError>}
         </Field>
         <Field>
           <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -75,13 +152,20 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             id="email"
             type="email"
             placeholder="m@example.com"
+            {...register('email')}
             className="bg-white border-[#D4C9B2] h-9"
           />
+          {errors.email && <FieldError>{errors.email.message}</FieldError>}
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Password</FieldLabel>
           <div className="relative">
-            <Input id="password" type="password" className="bg-white border-[#D4C9B2] h-9" />
+            <Input
+              id="password"
+              type="password"
+              {...register('password')}
+              className="bg-white border-[#D4C9B2] h-9"
+            />
             <Button
               type="button"
               variant="ghost"
@@ -93,6 +177,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </Button>
           </div>
+          {errors.password && <FieldError>{errors.password.message}</FieldError>}
         </Field>
         <Field>
           <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
@@ -100,6 +185,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
             <Input
               id="confirm-password"
               type="password"
+              {...register('confirm_password')}
               className="bg-white border-[#D4C9B2] h-9"
             />
             <Button
@@ -113,12 +199,24 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
               {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </Button>
           </div>
+          {errors.confirm_password && <FieldError>{errors.confirm_password.message}</FieldError>}
         </Field>
         <Field>
-          <Button className="text-white py-5" type="submit">
-            Create Account
+          <Button className="text-white py-5" type="submit" disabled={isPending}>
+            {isPending ? 'Creating account...' : 'Create Account'}
           </Button>
         </Field>
+
+        {isError && (
+          <p className="text-center text-sm text-red-500">
+            {error instanceof Error ? error.message : 'Signup failed'}
+          </p>
+        )}
+
+        {isSuccess && (
+          <p className="text-center text-sm text-green-600">Account created successfully!</p>
+        )}
+
         <Field>
           {/* <Button variant="outline" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

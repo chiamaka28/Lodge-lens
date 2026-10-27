@@ -6,12 +6,12 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [
-    react(),
     tanstackRouter({
       target: 'react',
-      autoCodeSplitting: false,
+      autoCodeSplitting: true,
       routesDirectory: './src/routes',
     }),
+    react(),
     tailwindcss(),
   ],
   resolve: {

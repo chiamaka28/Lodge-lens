@@ -10,14 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route';
 import { Route as authLoginRouteImport } from './routes/(auth)/login';
 import { Route as authSignupRouteImport } from './routes/(auth)/signup';
-import { Route as AuthenticatedLodgesIndexRouteImport } from './routes/_authenticated/lodges/index';
-import { Route as AuthenticatedLodgesLodgeIdRouteImport } from './routes/_authenticated/lodges/$lodgeId';
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route';
+import { Route as AuthenticatedDashboardRouteRouteImport } from './routes/_authenticated/dashboard/route';
+import { Route as LodgesIndexRouteImport } from './routes/lodges/index';
+import { Route as LodgesLodgeIdRouteImport } from './routes/lodges/$lodgeId';
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index';
+import { Route as AuthenticatedAdminAreasRouteImport } from './routes/_authenticated/admin/areas';
+import { Route as AuthenticatedAdminLodgesRouteImport } from './routes/_authenticated/admin/lodges';
+import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin/notifications';
+import { Route as AuthenticatedAdminOwnersRouteImport } from './routes/_authenticated/admin/owners';
+import { Route as AuthenticatedAdminProfileRouteImport } from './routes/_authenticated/admin/profile';
+import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews';
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index';
+import { Route as AuthenticatedDashboardAddListingsRouteImport } from './routes/_authenticated/dashboard/add-listings';
+import { Route as AuthenticatedDashboardListingsRouteImport } from './routes/_authenticated/dashboard/listings';
+import { Route as AuthenticatedDashboardNotificationsRouteImport } from './routes/_authenticated/dashboard/notifications';
+import { Route as AuthenticatedDashboardProfileRouteImport } from './routes/_authenticated/dashboard/profile';
+import { Route as AuthenticatedDashboardEditListingsLodgeIdRouteImport } from './routes/_authenticated/dashboard/edit-listings.$lodgeId';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any);
 const authLoginRoute = authLoginRouteImport.update({
@@ -30,59 +50,235 @@ const authSignupRoute = authSignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any);
-const AuthenticatedLodgesIndexRoute = AuthenticatedLodgesIndexRouteImport.update({
-  id: '/_authenticated/lodges/',
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any);
+const AuthenticatedDashboardRouteRoute = AuthenticatedDashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any);
+const LodgesIndexRoute = LodgesIndexRouteImport.update({
+  id: '/lodges/',
   path: '/lodges/',
   getParentRoute: () => rootRouteImport,
 } as any);
-const AuthenticatedLodgesLodgeIdRoute = AuthenticatedLodgesLodgeIdRouteImport.update({
-  id: '/_authenticated/lodges/$lodgeId',
+const LodgesLodgeIdRoute = LodgesLodgeIdRouteImport.update({
+  id: '/lodges/$lodgeId',
   path: '/lodges/$lodgeId',
   getParentRoute: () => rootRouteImport,
 } as any);
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminAreasRoute = AuthenticatedAdminAreasRouteImport.update({
+  id: '/areas',
+  path: '/areas',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminLodgesRoute = AuthenticatedAdminLodgesRouteImport.update({
+  id: '/lodges',
+  path: '/lodges',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminNotificationsRoute = AuthenticatedAdminNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminOwnersRoute = AuthenticatedAdminOwnersRouteImport.update({
+  id: '/owners',
+  path: '/owners',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminProfileRoute = AuthenticatedAdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedAdminReviewsRoute = AuthenticatedAdminReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any);
+const AuthenticatedDashboardIndexRoute = AuthenticatedDashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedDashboardRouteRoute,
+} as any);
+const AuthenticatedDashboardAddListingsRoute = AuthenticatedDashboardAddListingsRouteImport.update({
+  id: '/add-listings',
+  path: '/add-listings',
+  getParentRoute: () => AuthenticatedDashboardRouteRoute,
+} as any);
+const AuthenticatedDashboardListingsRoute = AuthenticatedDashboardListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => AuthenticatedDashboardRouteRoute,
+} as any);
+const AuthenticatedDashboardNotificationsRoute =
+  AuthenticatedDashboardNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedDashboardRouteRoute,
+  } as any);
+const AuthenticatedDashboardProfileRoute = AuthenticatedDashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedDashboardRouteRoute,
+} as any);
+const AuthenticatedDashboardEditListingsLodgeIdRoute =
+  AuthenticatedDashboardEditListingsLodgeIdRouteImport.update({
+    id: '/edit-listings/$lodgeId',
+    path: '/edit-listings/$lodgeId',
+    getParentRoute: () => AuthenticatedDashboardRouteRoute,
+  } as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren;
+  '/dashboard': typeof AuthenticatedDashboardRouteRouteWithChildren;
   '/login': typeof authLoginRoute;
   '/signup': typeof authSignupRoute;
-  '/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
-  '/lodges/': typeof AuthenticatedLodgesIndexRoute;
+  '/lodges/$lodgeId': typeof LodgesLodgeIdRoute;
+  '/lodges/': typeof LodgesIndexRoute;
+  '/admin/areas': typeof AuthenticatedAdminAreasRoute;
+  '/admin/lodges': typeof AuthenticatedAdminLodgesRoute;
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute;
+  '/admin/owners': typeof AuthenticatedAdminOwnersRoute;
+  '/admin/profile': typeof AuthenticatedAdminProfileRoute;
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute;
+  '/dashboard/add-listings': typeof AuthenticatedDashboardAddListingsRoute;
+  '/dashboard/listings': typeof AuthenticatedDashboardListingsRoute;
+  '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute;
+  '/dashboard/profile': typeof AuthenticatedDashboardProfileRoute;
+  '/admin/': typeof AuthenticatedAdminIndexRoute;
+  '/dashboard/': typeof AuthenticatedDashboardIndexRoute;
+  '/dashboard/edit-listings/$lodgeId': typeof AuthenticatedDashboardEditListingsLodgeIdRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/login': typeof authLoginRoute;
   '/signup': typeof authSignupRoute;
-  '/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
-  '/lodges': typeof AuthenticatedLodgesIndexRoute;
+  '/lodges/$lodgeId': typeof LodgesLodgeIdRoute;
+  '/lodges': typeof LodgesIndexRoute;
+  '/admin/areas': typeof AuthenticatedAdminAreasRoute;
+  '/admin/lodges': typeof AuthenticatedAdminLodgesRoute;
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute;
+  '/admin/owners': typeof AuthenticatedAdminOwnersRoute;
+  '/admin/profile': typeof AuthenticatedAdminProfileRoute;
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute;
+  '/dashboard/add-listings': typeof AuthenticatedDashboardAddListingsRoute;
+  '/dashboard/listings': typeof AuthenticatedDashboardListingsRoute;
+  '/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute;
+  '/dashboard/profile': typeof AuthenticatedDashboardProfileRoute;
+  '/admin': typeof AuthenticatedAdminIndexRoute;
+  '/dashboard': typeof AuthenticatedDashboardIndexRoute;
+  '/dashboard/edit-listings/$lodgeId': typeof AuthenticatedDashboardEditListingsLodgeIdRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren;
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren;
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteRouteWithChildren;
   '/(auth)/login': typeof authLoginRoute;
   '/(auth)/signup': typeof authSignupRoute;
-  '/_authenticated/lodges/$lodgeId': typeof AuthenticatedLodgesLodgeIdRoute;
-  '/_authenticated/lodges/': typeof AuthenticatedLodgesIndexRoute;
+  '/lodges/$lodgeId': typeof LodgesLodgeIdRoute;
+  '/lodges/': typeof LodgesIndexRoute;
+  '/_authenticated/admin/areas': typeof AuthenticatedAdminAreasRoute;
+  '/_authenticated/admin/lodges': typeof AuthenticatedAdminLodgesRoute;
+  '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute;
+  '/_authenticated/admin/owners': typeof AuthenticatedAdminOwnersRoute;
+  '/_authenticated/admin/profile': typeof AuthenticatedAdminProfileRoute;
+  '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute;
+  '/_authenticated/dashboard/add-listings': typeof AuthenticatedDashboardAddListingsRoute;
+  '/_authenticated/dashboard/listings': typeof AuthenticatedDashboardListingsRoute;
+  '/_authenticated/dashboard/notifications': typeof AuthenticatedDashboardNotificationsRoute;
+  '/_authenticated/dashboard/profile': typeof AuthenticatedDashboardProfileRoute;
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute;
+  '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute;
+  '/_authenticated/dashboard/edit-listings/$lodgeId': typeof AuthenticatedDashboardEditListingsLodgeIdRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/login' | '/signup' | '/lodges/$lodgeId' | '/lodges/';
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/dashboard'
+    | '/login'
+    | '/signup'
+    | '/lodges/$lodgeId'
+    | '/lodges/'
+    | '/admin/areas'
+    | '/admin/lodges'
+    | '/admin/notifications'
+    | '/admin/owners'
+    | '/admin/profile'
+    | '/admin/reviews'
+    | '/dashboard/add-listings'
+    | '/dashboard/listings'
+    | '/dashboard/notifications'
+    | '/dashboard/profile'
+    | '/admin/'
+    | '/dashboard/'
+    | '/dashboard/edit-listings/$lodgeId';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/login' | '/signup' | '/lodges/$lodgeId' | '/lodges';
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/lodges/$lodgeId'
+    | '/lodges'
+    | '/admin/areas'
+    | '/admin/lodges'
+    | '/admin/notifications'
+    | '/admin/owners'
+    | '/admin/profile'
+    | '/admin/reviews'
+    | '/dashboard/add-listings'
+    | '/dashboard/listings'
+    | '/dashboard/notifications'
+    | '/dashboard/profile'
+    | '/admin'
+    | '/dashboard'
+    | '/dashboard/edit-listings/$lodgeId';
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/_authenticated/admin'
+    | '/_authenticated/dashboard'
     | '/(auth)/login'
     | '/(auth)/signup'
-    | '/_authenticated/lodges/$lodgeId'
-    | '/_authenticated/lodges/';
+    | '/lodges/$lodgeId'
+    | '/lodges/'
+    | '/_authenticated/admin/areas'
+    | '/_authenticated/admin/lodges'
+    | '/_authenticated/admin/notifications'
+    | '/_authenticated/admin/owners'
+    | '/_authenticated/admin/profile'
+    | '/_authenticated/admin/reviews'
+    | '/_authenticated/dashboard/add-listings'
+    | '/_authenticated/dashboard/listings'
+    | '/_authenticated/dashboard/notifications'
+    | '/_authenticated/dashboard/profile'
+    | '/_authenticated/admin/'
+    | '/_authenticated/dashboard/'
+    | '/_authenticated/dashboard/edit-listings/$lodgeId';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren;
   authLoginRoute: typeof authLoginRoute;
   authSignupRoute: typeof authSignupRoute;
-  AuthenticatedLodgesLodgeIdRoute: typeof AuthenticatedLodgesLodgeIdRoute;
-  AuthenticatedLodgesIndexRoute: typeof AuthenticatedLodgesIndexRoute;
+  LodgesLodgeIdRoute: typeof LodgesLodgeIdRoute;
+  LodgesIndexRoute: typeof LodgesIndexRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +288,13 @@ declare module '@tanstack/react-router' {
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_authenticated': {
+      id: '/_authenticated';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/(auth)/login': {
@@ -108,29 +311,194 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignupRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/_authenticated/lodges/': {
-      id: '/_authenticated/lodges/';
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin';
+      path: '/admin';
+      fullPath: '/admin';
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport;
+      parentRoute: typeof AuthenticatedRouteRoute;
+    };
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard';
+      path: '/dashboard';
+      fullPath: '/dashboard';
+      preLoaderRoute: typeof AuthenticatedDashboardRouteRouteImport;
+      parentRoute: typeof AuthenticatedRouteRoute;
+    };
+    '/lodges/': {
+      id: '/lodges/';
       path: '/lodges';
       fullPath: '/lodges/';
-      preLoaderRoute: typeof AuthenticatedLodgesIndexRouteImport;
+      preLoaderRoute: typeof LodgesIndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/_authenticated/lodges/$lodgeId': {
-      id: '/_authenticated/lodges/$lodgeId';
+    '/lodges/$lodgeId': {
+      id: '/lodges/$lodgeId';
       path: '/lodges/$lodgeId';
       fullPath: '/lodges/$lodgeId';
-      preLoaderRoute: typeof AuthenticatedLodgesLodgeIdRouteImport;
+      preLoaderRoute: typeof LodgesLodgeIdRouteImport;
       parentRoute: typeof rootRouteImport;
+    };
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/';
+      path: '/';
+      fullPath: '/admin/';
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/areas': {
+      id: '/_authenticated/admin/areas';
+      path: '/areas';
+      fullPath: '/admin/areas';
+      preLoaderRoute: typeof AuthenticatedAdminAreasRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/lodges': {
+      id: '/_authenticated/admin/lodges';
+      path: '/lodges';
+      fullPath: '/admin/lodges';
+      preLoaderRoute: typeof AuthenticatedAdminLodgesRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/notifications': {
+      id: '/_authenticated/admin/notifications';
+      path: '/notifications';
+      fullPath: '/admin/notifications';
+      preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/owners': {
+      id: '/_authenticated/admin/owners';
+      path: '/owners';
+      fullPath: '/admin/owners';
+      preLoaderRoute: typeof AuthenticatedAdminOwnersRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/profile': {
+      id: '/_authenticated/admin/profile';
+      path: '/profile';
+      fullPath: '/admin/profile';
+      preLoaderRoute: typeof AuthenticatedAdminProfileRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/admin/reviews': {
+      id: '/_authenticated/admin/reviews';
+      path: '/reviews';
+      fullPath: '/admin/reviews';
+      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport;
+      parentRoute: typeof AuthenticatedAdminRouteRoute;
+    };
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/';
+      path: '/';
+      fullPath: '/dashboard/';
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
+    };
+    '/_authenticated/dashboard/add-listings': {
+      id: '/_authenticated/dashboard/add-listings';
+      path: '/add-listings';
+      fullPath: '/dashboard/add-listings';
+      preLoaderRoute: typeof AuthenticatedDashboardAddListingsRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
+    };
+    '/_authenticated/dashboard/listings': {
+      id: '/_authenticated/dashboard/listings';
+      path: '/listings';
+      fullPath: '/dashboard/listings';
+      preLoaderRoute: typeof AuthenticatedDashboardListingsRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
+    };
+    '/_authenticated/dashboard/notifications': {
+      id: '/_authenticated/dashboard/notifications';
+      path: '/notifications';
+      fullPath: '/dashboard/notifications';
+      preLoaderRoute: typeof AuthenticatedDashboardNotificationsRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
+    };
+    '/_authenticated/dashboard/profile': {
+      id: '/_authenticated/dashboard/profile';
+      path: '/profile';
+      fullPath: '/dashboard/profile';
+      preLoaderRoute: typeof AuthenticatedDashboardProfileRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
+    };
+    '/_authenticated/dashboard/edit-listings/$lodgeId': {
+      id: '/_authenticated/dashboard/edit-listings/$lodgeId';
+      path: '/edit-listings/$lodgeId';
+      fullPath: '/dashboard/edit-listings/$lodgeId';
+      preLoaderRoute: typeof AuthenticatedDashboardEditListingsLodgeIdRouteImport;
+      parentRoute: typeof AuthenticatedDashboardRouteRoute;
     };
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminAreasRoute: typeof AuthenticatedAdminAreasRoute;
+  AuthenticatedAdminLodgesRoute: typeof AuthenticatedAdminLodgesRoute;
+  AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute;
+  AuthenticatedAdminOwnersRoute: typeof AuthenticatedAdminOwnersRoute;
+  AuthenticatedAdminProfileRoute: typeof AuthenticatedAdminProfileRoute;
+  AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute;
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute;
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren = {
+  AuthenticatedAdminAreasRoute: AuthenticatedAdminAreasRoute,
+  AuthenticatedAdminLodgesRoute: AuthenticatedAdminLodgesRoute,
+  AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
+  AuthenticatedAdminOwnersRoute: AuthenticatedAdminOwnersRoute,
+  AuthenticatedAdminProfileRoute: AuthenticatedAdminProfileRoute,
+  AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+};
+
+const AuthenticatedAdminRouteRouteWithChildren = AuthenticatedAdminRouteRoute._addFileChildren(
+  AuthenticatedAdminRouteRouteChildren,
+);
+
+interface AuthenticatedDashboardRouteRouteChildren {
+  AuthenticatedDashboardAddListingsRoute: typeof AuthenticatedDashboardAddListingsRoute;
+  AuthenticatedDashboardListingsRoute: typeof AuthenticatedDashboardListingsRoute;
+  AuthenticatedDashboardNotificationsRoute: typeof AuthenticatedDashboardNotificationsRoute;
+  AuthenticatedDashboardProfileRoute: typeof AuthenticatedDashboardProfileRoute;
+  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute;
+  AuthenticatedDashboardEditListingsLodgeIdRoute: typeof AuthenticatedDashboardEditListingsLodgeIdRoute;
+}
+
+const AuthenticatedDashboardRouteRouteChildren: AuthenticatedDashboardRouteRouteChildren = {
+  AuthenticatedDashboardAddListingsRoute: AuthenticatedDashboardAddListingsRoute,
+  AuthenticatedDashboardListingsRoute: AuthenticatedDashboardListingsRoute,
+  AuthenticatedDashboardNotificationsRoute: AuthenticatedDashboardNotificationsRoute,
+  AuthenticatedDashboardProfileRoute: AuthenticatedDashboardProfileRoute,
+  AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+  AuthenticatedDashboardEditListingsLodgeIdRoute: AuthenticatedDashboardEditListingsLodgeIdRoute,
+};
+
+const AuthenticatedDashboardRouteRouteWithChildren =
+  AuthenticatedDashboardRouteRoute._addFileChildren(AuthenticatedDashboardRouteRouteChildren);
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren;
+  AuthenticatedDashboardRouteRoute: typeof AuthenticatedDashboardRouteRouteWithChildren;
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedDashboardRouteRoute: AuthenticatedDashboardRouteRouteWithChildren,
+};
+
+const AuthenticatedRouteRouteWithChildren = AuthenticatedRouteRoute._addFileChildren(
+  AuthenticatedRouteRouteChildren,
+);
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   authLoginRoute: authLoginRoute,
   authSignupRoute: authSignupRoute,
-  AuthenticatedLodgesLodgeIdRoute: AuthenticatedLodgesLodgeIdRoute,
-  AuthenticatedLodgesIndexRoute: AuthenticatedLodgesIndexRoute,
+  LodgesLodgeIdRoute: LodgesLodgeIdRoute,
+  LodgesIndexRoute: LodgesIndexRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
