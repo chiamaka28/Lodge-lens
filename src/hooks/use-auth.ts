@@ -13,11 +13,13 @@ import {
   signup,
   //   getCurrentUser,
 } from '@/lib/api/auth';
-import { useAuthStore, usePasswordResetStore } from '@/stores/authStore';
+import { useAuthStore,
+  //  usePasswordResetStore
+   } from '@/stores/authStore';
 import { useMutation } from '@tanstack/react-query';
 // import { Navigate } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
-import { toast } from 'sonner';
+// import { useQuery } from '@tanstack/react-query';
+// import { toast } from 'sonner';
 
 export function useSignup() {
   const setUser = useAuthStore((state) => state.setUser);

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -181,7 +180,6 @@ function ReviewCard({ review }: { review: LodgeReview }) {
 function ReviewFormCard({
   lodgeId,
   onWriteReview,
-  autoOpenReview,
 }: {
   lodgeId: number;
   onWriteReview: () => void;
