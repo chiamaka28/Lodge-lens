@@ -13,9 +13,10 @@ import {
   signup,
   //   getCurrentUser,
 } from '@/lib/api/auth';
-import { useAuthStore,
+import {
+  useAuthStore,
   //  usePasswordResetStore
-   } from '@/stores/authStore';
+} from '@/stores/authStore';
 import { useMutation } from '@tanstack/react-query';
 // import { Navigate } from '@tanstack/react-router';
 // import { useQuery } from '@tanstack/react-query';

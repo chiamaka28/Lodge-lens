@@ -11,14 +11,15 @@ import { useLodgeStore } from '@/stores/lodgeStore';
 import type { SearchNotice } from '@/types/lodge';
 
 const SUGGESTIONS = [
-  'Self-con close to school, steady light',
-  'Cheap room in Hilltop under 350,000',
-  'Quiet lodge for postgrad, no noise',
-  'Lodge with borehole water in Odim',
-  'Behind Flat lodge, walking distance to class',
-  'Affordable self-contain with compound',
-  'Secure lodge near Engineering faculty',
-  'Room with prepaid meter, not too far',
+  'Self-con under 350k, must have water, meter, security',
+  'Flat with generator, CCTV, parking under 600k',
+  'Self-con must have Wi-Fi, generator, CCTV',
+  'Flat with solar and parking',
+  'Self-con must have solar and Wi-Fi',
+  'Single room under 160k, must have water, close to campus',
+  'Single room under 160k, cheapest',
+  'Must have private transformer, under 300k',
+  'Self-con must have Wi-Fi, generator, under 250k',
 ];
 
 const NOTICE_MESSAGES: Record<Exclude<SearchNotice, null>, string> = {
